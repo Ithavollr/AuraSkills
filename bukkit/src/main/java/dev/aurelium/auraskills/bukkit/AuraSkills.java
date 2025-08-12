@@ -54,7 +54,6 @@ import dev.aurelium.auraskills.bukkit.user.BukkitUser;
 import dev.aurelium.auraskills.bukkit.user.BukkitUserManager;
 import dev.aurelium.auraskills.bukkit.util.BukkitPlatformUtil;
 import dev.aurelium.auraskills.bukkit.util.MetricsUtil;
-import dev.aurelium.auraskills.bukkit.util.UpdateChecker;
 import dev.aurelium.auraskills.bukkit.util.VersionUtils;
 import dev.aurelium.auraskills.bukkit.util.armor.ArmorListener;
 import dev.aurelium.auraskills.common.AuraSkillsPlugin;
@@ -296,11 +295,6 @@ public class AuraSkills extends JavaPlugin implements AuraSkillsPlugin {
             // bStats custom charts
             if (finalMetrics != null) {
                 new MetricsUtil(getInstance()).registerCustomCharts(finalMetrics);
-            }
-
-            if (this.configBoolean(Option.CHECK_FOR_UPDATES)) {
-                UpdateChecker updateChecker = new UpdateChecker(this);
-                updateChecker.sendUpdateMessageAsync(Bukkit.getConsoleSender());
             }
         });
     }

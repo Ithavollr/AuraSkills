@@ -3,7 +3,6 @@ package dev.aurelium.auraskills.bukkit.listeners;
 import dev.aurelium.auraskills.api.event.user.UserLoadEvent;
 import dev.aurelium.auraskills.bukkit.AuraSkills;
 import dev.aurelium.auraskills.bukkit.user.BukkitUser;
-import dev.aurelium.auraskills.bukkit.util.UpdateChecker;
 import dev.aurelium.auraskills.common.config.Option;
 import dev.aurelium.auraskills.common.storage.sql.SqlStorageProvider;
 import dev.aurelium.auraskills.common.user.User;
@@ -45,7 +44,6 @@ public class PlayerJoinQuit implements Listener {
                 loadUserAsync(player);
             }
         }
-        sendUpdateMessage(player);
     }
 
     @EventHandler
@@ -95,20 +93,4 @@ public class PlayerJoinQuit implements Listener {
         } catch (Exception ignored) {
         }
     }
-
-    private void sendUpdateMessage(Player player) {
-        // Use a delayed task to give time for permission plugins to load data
-        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
-            if (!plugin.configBoolean(Option.CHECK_FOR_UPDATES)) {
-                return;
-            }
-            if (!player.hasPermission("auraskills.checkupdates")) { // Ensure player has checkupdates permission
-                return;
-            }
-            // Check for updates
-            UpdateChecker updateChecker = new UpdateChecker(plugin);
-            updateChecker.sendUpdateMessageAsync(player);
-        }, 40L);
-    }
-
 }

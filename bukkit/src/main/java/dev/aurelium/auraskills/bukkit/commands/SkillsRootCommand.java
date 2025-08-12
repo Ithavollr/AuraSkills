@@ -11,7 +11,6 @@ import dev.aurelium.auraskills.bukkit.AuraSkills;
 import dev.aurelium.auraskills.bukkit.item.UnclaimedItemsMenu;
 import dev.aurelium.auraskills.bukkit.menus.SourcesMenu.SortType;
 import dev.aurelium.auraskills.bukkit.storage.Uninstaller;
-import dev.aurelium.auraskills.bukkit.util.UpdateChecker;
 import dev.aurelium.auraskills.common.config.Option;
 import dev.aurelium.auraskills.common.leaderboard.SkillValue;
 import dev.aurelium.auraskills.common.message.type.CommandMessage;
@@ -331,10 +330,9 @@ public class SkillsRootCommand extends BaseCommand {
     @Description("%desc_version")
     public void onVersion(CommandSender sender) {
         Locale locale = plugin.getLocale(sender);
-        new UpdateChecker(plugin).getVersion((latestVersionOpt, idOpt) -> sender.sendMessage(plugin.getPrefix(locale) +
+        sender.sendMessage(plugin.getPrefix(locale) +
                 TextUtil.replace(plugin.getMsg(CommandMessage.VERSION_VERSION, locale),
-                        "{current_version}", plugin.getDescription().getVersion(),
-                        "{latest_version}", latestVersionOpt.orElse("?"))));
+                        "{current_version}", plugin.getDescription().getVersion()));
     }
 
     @Subcommand("sources")
